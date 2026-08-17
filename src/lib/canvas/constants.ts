@@ -2,7 +2,6 @@ import type { CanvasDims, CanvasFormat } from "./types";
 
 export const CANVAS_FORMATS: Record<CanvasFormat, CanvasDims> = {
   boarding: { w: 1080, h: 566 },
-  idcard: { w: 1080, h: 1350 },
   pfp: { w: 1080, h: 1080 },
 };
 

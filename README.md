@@ -63,16 +63,27 @@ npm run lint    # Run ESLint
 ```
 src/
 ├── app/
-│   ├── page.tsx          # Main page: layout, form state, upload/download/share handlers
-│   ├── layout.tsx        # Root layout, fonts, metadata
-│   └── globals.css       # Global styles (Tailwind + brand tokens)
-├── components/hh/        # Self-contained UI: modals, toast, GlowButton, icons
+│   ├── page.tsx              # Main page: layout, form state, wiring for hooks/components
+│   ├── layout.tsx            # Root layout, fonts, metadata
+│   └── globals.css           # Global styles (Tailwind + brand tokens)
+├── components/hh/            # UI: header, hero, controls panel, preview panel,
+│                              # modals, toast, GlowButton, icons
 ├── hooks/
-│   └── useCanvasRenderer.ts  # Draws the live PFP/Builder-ID preview to <canvas>
+│   ├── useCanvasRenderer.ts  # Loads brand assets, draws the live preview to <canvas>
+│   └── usePhotoUpload.ts     # Drag/drop + file-input handling, HEIC conversion, pan/zoom
 └── lib/
-    ├── theme.ts           # Brand palette + per-theme color definitions
-    ├── canvas-helpers.ts  # Canvas drawing primitives (cover/contain fit, arc text, rounded rects)
-    └── title-generator.ts # Deterministic "builder class" title generation
+    ├── theme.ts              # Brand palette + per-theme color definitions
+    ├── constants.ts          # Format/theme option labels, hhgoa.com brand asset URLs
+    ├── sfx.ts                # Procedural Web Audio shutter/chime/click/error sounds
+    ├── title-generator.ts    # Deterministic "builder class" title generation
+    ├── canvas-helpers.ts     # Low-level canvas primitives shared by lib/canvas/*
+    └── canvas/
+        ├── types.ts                 # Shared canvas render types
+        ├── constants.ts             # Canvas pixel dimensions per format, asset URLs
+        ├── rng.ts                   # Seeded PRNG (deterministic per-name details)
+        ├── primitives.ts            # Higher-level draw ops (barcode, hologram seal, etc.)
+        ├── render-boarding-pass.ts  # Builder ID (boarding-pass) layout
+        └── render-pfp.ts            # PFP frame layout
 ```
 
 ## Privacy

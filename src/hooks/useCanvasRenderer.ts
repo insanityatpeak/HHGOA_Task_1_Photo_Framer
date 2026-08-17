@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { THEMES } from "@/lib/theme";
 import { CANVAS_ASSET_URLS, CANVAS_FORMATS } from "@/lib/canvas/constants";
 import { renderBoardingPass } from "@/lib/canvas/render-boarding-pass";
-import { renderIDCard } from "@/lib/canvas/render-id-card";
 import { renderPFP } from "@/lib/canvas/render-pfp";
 import type { CanvasAssetKey, CanvasAssets, UseCanvasRendererParams } from "@/lib/canvas/types";
 
@@ -58,7 +57,6 @@ export function useCanvasRenderer({
     const renderContext = { ctx, theme, assets, photo, name, stack, motto, photoOffsetX, photoOffsetY, photoZoom };
 
     if (format === "boarding") renderBoardingPass(renderContext, dims);
-    else if (format === "idcard") renderIDCard(renderContext, dims);
     else renderPFP(renderContext, dims);
   }, [photo, name, stack, motto, format, themeKey, photoOffsetX, photoOffsetY, photoZoom, assets]);
 

@@ -1,6 +1,6 @@
 import type { ThemeDef } from "@/lib/theme";
 
-export type CanvasFormat = "pfp" | "boarding" | "idcard";
+export type CanvasFormat = "pfp" | "boarding";
 
 export type CanvasAssetKey = "hindi" | "logo" | "sunrise" | "palms";
 export type CanvasAssets = Record<CanvasAssetKey, HTMLImageElement | null>;
