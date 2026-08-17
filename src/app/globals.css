@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0B5C36;
+  --foreground: #FDF8E4;
+  --hh-green: #0B5C36;
+  --hh-cream: #FDF8E4;
+  --hh-pink: #FF007F;
+  --hh-yellow: #FFD700;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-hh-green: var(--hh-green);
+  --color-hh-cream: var(--hh-cream);
+  --color-hh-pink: var(--hh-pink);
+  --color-hh-yellow: var(--hh-yellow);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-space-mono);
+  --font-serif: var(--font-fraunces);
+  --font-playfair: var(--font-playfair);
+}
+
+body {
+  background: var(--hh-green);
+  color: var(--hh-green);
+  font-family: var(--font-mono), monospace;
+  min-height: 100vh;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--hh-green); }
+::-webkit-scrollbar-thumb { background: var(--hh-cream); }
+
+/* Input styles */
+input, textarea {
+  font-family: var(--font-mono), monospace;
+  color: var(--hh-green);
+  background: var(--hh-cream);
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(11, 92, 54, 0.4);
+}
+
+/* Focus ring */
+input:focus, textarea:focus {
+  outline: none;
+}
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 0;
+  background: rgba(11, 92, 54, 0.3);
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--hh-green);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
